@@ -1,0 +1,1197 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AfroVibes - Músicas do YouTube</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+            color: #f1f1f1;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            padding: 20px 0;
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 10px;
+        }
+
+        h1 {
+            font-size: 3.2rem;
+            background: linear-gradient(90deg, #ff7e5f, #feb47b);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .logo-icon {
+            font-size: 2.5rem;
+            color: #ff7e5f;
+        }
+
+        .tagline {
+            font-size: 1.2rem;
+            color: #aaa;
+            margin-bottom: 10px;
+            max-width: 600px;
+            margin: 0 auto 20px;
+            line-height: 1.6;
+        }
+
+        .menu-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 30px;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+        }
+
+        .search-container {
+            display: flex;
+            max-width: 500px;
+            flex: 1;
+            min-width: 300px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 50px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            transition: all 0.3s ease;
+        }
+
+        .search-container:focus-within {
+            background: rgba(255, 255, 255, 0.12);
+            box-shadow: 0 0 15px rgba(255, 126, 95, 0.4);
+        }
+
+        #search-input {
+            flex: 1;
+            padding: 15px 20px;
+            background: transparent;
+            border: none;
+            color: white;
+            font-size: 1rem;
+            outline: none;
+        }
+
+        #search-btn {
+            background: linear-gradient(90deg, #ff7e5f, #feb47b);
+            border: none;
+            color: white;
+            padding: 0 25px;
+            cursor: pointer;
+            font-size: 0.95rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        #search-btn:hover {
+            background: linear-gradient(90deg, #feb47b, #ff7e5f);
+        }
+
+        /* Menu Dropdown */
+        .dropdown {
+            position: relative;
+        }
+
+        .dropdown-btn {
+            background: rgba(255, 126, 95, 0.2);
+            border: 1px solid rgba(255, 126, 95, 0.4);
+            color: white;
+            padding: 14px 25px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+        }
+
+        .dropdown-btn:hover {
+            background: rgba(255, 126, 95, 0.4);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 126, 95, 0.3);
+        }
+
+        .dropdown-content {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: rgba(30, 30, 50, 0.95);
+            border-radius: 12px;
+            padding: 10px;
+            min-width: 250px;
+            max-height: 400px;
+            overflow-y: auto;
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            margin-top: 10px;
+            border: 1px solid rgba(255, 126, 95, 0.3);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+        }
+
+        .dropdown:hover .dropdown-content {
+            display: flex;
+        }
+
+        .dropdown-item {
+            padding: 12px 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .dropdown-item:hover {
+            background: rgba(255, 126, 95, 0.2);
+        }
+
+        .dropdown-item i {
+            color: #ff7e5f;
+            width: 20px;
+            text-align: center;
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        @media (max-width: 1024px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Player em Triângulo */
+        .player-section {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .player-section h2 {
+            font-size: 1.8rem;
+            margin-bottom: 25px;
+            color: #ff7e5f;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            align-self: flex-start;
+        }
+
+        .player-section h2 i {
+            font-size: 1.5rem;
+        }
+
+        .triangle-player-container {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            margin-bottom: 20px;
+        }
+
+        .triangle-player {
+            width: 320px;
+            height: 280px;
+            position: relative;
+            margin-bottom: 30px;
+            clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+            background: rgba(0, 0, 0, 0.3);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border: 2px solid rgba(255, 126, 95, 0.3);
+        }
+
+        .triangle-inner {
+            width: 300px;
+            height: 260px;
+            clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+            background: rgba(0, 0, 0, 0.7);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        .play-overlay {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 4rem;
+            color: rgba(255, 126, 95, 0.8);
+            z-index: 2;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .play-overlay:hover {
+            color: rgba(255, 126, 95, 1);
+            transform: translate(-50%, -50%) scale(1.1);
+        }
+
+        #player-frame {
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            top: 0;
+            left: 0;
+            z-index: 1;
+        }
+
+        .player-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            text-align: center;
+            margin: 15px 0;
+            padding: 10px 20px;
+            background: rgba(255, 126, 95, 0.15);
+            border-radius: 10px;
+            width: 100%;
+            min-height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .player-controls {
+            display: flex;
+            gap: 15px;
+            margin-top: 10px;
+            width: 100%;
+            justify-content: center;
+        }
+
+        .control-btn {
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 12px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            font-size: 0.95rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .control-btn:hover {
+            background: rgba(255, 126, 95, 0.3);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(255, 126, 95, 0.2);
+        }
+
+        .fullscreen-btn {
+            position: absolute;
+            bottom: 15px;
+            right: 15px;
+            background: rgba(0, 0, 0, 0.7);
+            border: none;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 3;
+            transition: all 0.3s ease;
+        }
+
+        .fullscreen-btn:hover {
+            background: rgba(255, 126, 95, 0.8);
+            transform: scale(1.1);
+        }
+
+        .playlists-section {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            max-height: 750px;
+            overflow-y: auto;
+        }
+
+        .playlist-category {
+            margin-bottom: 30px;
+        }
+
+        .playlist-category h3 {
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            color: #feb47b;
+            padding-bottom: 10px;
+            border-bottom: 2px solid rgba(255, 126, 95, 0.3);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .playlist-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 15px;
+        }
+
+        .playlist-card {
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 15px;
+            padding: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            text-align: center;
+        }
+
+        .playlist-card:hover {
+            background: rgba(255, 126, 95, 0.2);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+            border-color: rgba(255, 126, 95, 0.3);
+        }
+
+        .playlist-card.active {
+            background: rgba(255, 126, 95, 0.3);
+            border-color: #ff7e5f;
+        }
+
+        .playlist-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            color: #ff7e5f;
+        }
+
+        .playlist-title {
+            font-weight: 700;
+            margin-bottom: 8px;
+            font-size: 1.2rem;
+        }
+
+        .playlist-count {
+            font-size: 0.9rem;
+            color: #aaa;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 3px 10px;
+            border-radius: 20px;
+            display: inline-block;
+        }
+
+        .tracks-list {
+            margin-top: 25px;
+            max-height: 400px;
+            overflow-y: auto;
+            padding-right: 10px;
+        }
+
+        .track-item {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border-left: 4px solid transparent;
+        }
+
+        .track-item:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-left: 4px solid #ff7e5f;
+        }
+
+        .track-item.active {
+            background: rgba(255, 126, 95, 0.2);
+            border-left: 4px solid #ff7e5f;
+        }
+
+        .track-number {
+            font-weight: 700;
+            margin-right: 15px;
+            color: #ff7e5f;
+            min-width: 25px;
+        }
+
+        .track-info {
+            flex: 1;
+        }
+
+        .track-title {
+            font-weight: 600;
+            margin-bottom: 5px;
+            font-size: 1rem;
+        }
+
+        .track-artist {
+            font-size: 0.9rem;
+            color: #aaa;
+        }
+
+        .track-duration {
+            font-size: 0.9rem;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 5px 10px;
+            border-radius: 15px;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 25px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #aaa;
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 30px;
+            color: #aaa;
+            display: none;
+        }
+
+        .loading.active {
+            display: block;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            color: #777;
+        }
+
+        .empty-state i {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            color: #555;
+        }
+
+        /* Barra de rolagem personalizada */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: rgba(255, 126, 95, 0.5);
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(255, 126, 95, 0.8);
+        }
+
+        /* Responsividade */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            .menu-container {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .search-container {
+                min-width: 100%;
+            }
+            
+            .playlist-grid {
+                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            }
+            
+            .triangle-player {
+                width: 280px;
+                height: 240px;
+            }
+            
+            .triangle-inner {
+                width: 260px;
+                height: 220px;
+            }
+            
+            .player-controls {
+                flex-wrap: wrap;
+            }
+        }
+
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .container {
+                padding: 15px;
+            }
+            
+            .player-section, .playlists-section {
+                padding: 20px;
+            }
+            
+            .triangle-player {
+                width: 240px;
+                height: 200px;
+            }
+            
+            .triangle-inner {
+                width: 220px;
+                height: 180px;
+            }
+            
+            .play-overlay {
+                font-size: 3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <i class="fas fa-globe-africa logo-icon"></i>
+                <h1>AfroVibes</h1>
+            </div>
+            <p class="tagline">Explore as vibrações do Rap, Hip Hop, Música Tradicional de Cabo Verde e ritmos afro contemporâneos diretamente do YouTube</p>
+            
+            <div class="menu-container">
+                <div class="search-container">
+                    <input type="text" id="search-input" placeholder="Buscar música ou artista...">
+                    <button id="search-btn">
+                        <i class="fas fa-search"></i> Buscar
+                    </button>
+                </div>
+                
+                <!-- Menu Dropdown -->
+                <div class="dropdown">
+                    <button class="dropdown-btn">
+                        <i class="fas fa-bars"></i> Todas as Playlists
+                    </button>
+                    <div class="dropdown-content">
+                        <div class="dropdown-item" data-playlist="rap-nacional">
+                            <i class="fas fa-guitar"></i> Rap Nacional
+                        </div>
+                        <div class="dropdown-item" data-playlist="hiphop-internacional">
+                            <i class="fas fa-compact-disc"></i> Hip Hop Internacional
+                        </div>
+                        <div class="dropdown-item" data-playlist="rap-consciencia">
+                            <i class="fas fa-brain"></i> Rap Consciência
+                        </div>
+                        <div class="dropdown-item" data-playlist="morna-cabo-verde">
+                            <i class="fas fa-water"></i> Morna Tradicional
+                        </div>
+                        <div class="dropdown-item" data-playlist="funana-cabo-verde">
+                            <i class="fas fa-drum"></i> Funaná Energético
+                        </div>
+                        <div class="dropdown-item" data-playlist="coladeira-cabo-verde">
+                            <i class="fas fa-guitar"></i> Coladeira
+                        </div>
+                        <div class="dropdown-item" data-playlist="afrobeat">
+                            <i class="fas fa-drum-steelpan"></i> Afrobeat
+                        </div>
+                        <div class="dropdown-item" data-playlist="kizomba">
+                            <i class="fas fa-heart"></i> Kizomba
+                        </div>
+                        <div class="dropdown-item" data-playlist="afro-house">
+                            <i class="fas fa-volume-up"></i> Afro House
+                        </div>
+                        <div class="dropdown-item" data-playlist="rap-afro-mix">
+                            <i class="fas fa-blender"></i> Rap Afro Mix
+                        </div>
+                        <div class="dropdown-item" data-playlist="lusofonia">
+                            <i class="fas fa-language"></i> Lusofonia Musical
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <div class="main-content">
+            <section class="player-section">
+                <h2><i class="fas fa-play-circle"></i> Player de Música</h2>
+                
+                <div class="triangle-player-container">
+                    <div class="triangle-player">
+                        <div class="triangle-inner">
+                            <div class="play-overlay" id="play-overlay">
+                                <i class="fas fa-play"></i>
+                            </div>
+                            <div id="player-frame"></div>
+                            <button class="fullscreen-btn" id="fullscreen-btn">
+                                <i class="fas fa-expand"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="player-title" id="player-title">
+                        Selecione uma música para reproduzir
+                    </div>
+                </div>
+                
+                <div class="player-controls">
+                    <button class="control-btn" id="prev-btn">
+                        <i class="fas fa-step-backward"></i> Anterior
+                    </button>
+                    <button class="control-btn" id="play-pause-btn">
+                        <i class="fas fa-play"></i> Reproduzir
+                    </button>
+                    <button class="control-btn" id="next-btn">
+                        <i class="fas fa-step-forward"></i> Próxima
+                    </button>
+                </div>
+            </section>
+            
+            <section class="playlists-section">
+                <h2><i class="fas fa-list-music"></i> Playlists</h2>
+                
+                <div class="playlist-category">
+                    <h3><i class="fas fa-microphone-alt"></i> Rap & Hip Hop</h3>
+                    <div class="playlist-grid">
+                        <div class="playlist-card" data-playlist="rap-nacional">
+                            <i class="fas fa-guitar playlist-icon"></i>
+                            <div class="playlist-title">Rap Nacional</div>
+                            <div class="playlist-count">0 músicas</div>
+                        </div>
+                        <div class="playlist-card" data-playlist="hiphop-internacional">
+                            <i class="fas fa-compact-disc playlist-icon"></i>
+                            <div class="playlist-title">Hip Hop Internacional</div>
+                            <div class="playlist-count">5 músicas</div>
+                        </div>
+                        <div class="playlist-card" data-playlist="rap-consciencia">
+                            <i class="fas fa-brain playlist-icon"></i>
+                            <div class="playlist-title">Rap Consciência</div>
+                            <div class="playlist-count">0 músicas</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="playlist-category">
+                    <h3><i class="fas fa-flag"></i> Cabo Verde</h3>
+                    <div class="playlist-grid">
+                        <div class="playlist-card" data-playlist="morna-cabo-verde">
+                            <i class="fas fa-water playlist-icon"></i>
+                            <div class="playlist-title">Morna Tradicional</div>
+                            <div class="playlist-count">0 músicas</div>
+                        </div>
+                        <div class="playlist-card" data-playlist="funana-cabo-verde">
+                            <i class="fas fa-drum playlist-icon"></i>
+                            <div class="playlist-title">Funaná Energético</div>
+                            <div class="playlist-count">0 músicas</div>
+                        </div>
+                        <div class="playlist-card" data-playlist="coladeira-cabo-verde">
+                            <i class="fas fa-guitar playlist-icon"></i>
+                            <div class="playlist-title">Coladeira</div>
+                            <div class="playlist-count">0 músicas</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="playlist-category">
+                    <h3><i class="fas fa-globe-africa"></i> Afro Vibe</h3>
+                    <div class="playlist-grid">
+                        <div class="playlist-card" data-playlist="afrobeat">
+                            <i class="fas fa-drum-steelpan playlist-icon"></i>
+                            <div class="playlist-title">Afrobeat</div>
+                            <div class="playlist-count">1 música</div>
+                        </div>
+                        <div class="playlist-card" data-playlist="kizomba">
+                            <i class="fas fa-heart playlist-icon"></i>
+                            <div class="playlist-title">Kizomba</div>
+                            <div class="playlist-count">0 músicas</div>
+                        </div>
+                        <div class="playlist-card" data-playlist="afro-house">
+                            <i class="fas fa-volume-up playlist-icon"></i>
+                            <div class="playlist-title">Afro House</div>
+                            <div class="playlist-count">0 músicas</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="playlist-category">
+                    <h3><i class="fas fa-fire"></i> Misturas & Novidades</h3>
+                    <div class="playlist-grid">
+                        <div class="playlist-card" data-playlist="rap-afro-mix">
+                            <i class="fas fa-blender playlist-icon"></i>
+                            <div class="playlist-title">Rap Afro Mix</div>
+                            <div class="playlist-count">0 músicas</div>
+                        </div>
+                        <div class="playlist-card" data-playlist="lusofonia">
+                            <i class="fas fa-language playlist-icon"></i>
+                            <div class="playlist-title">Lusofonia Musical</div>
+                            <div class="playlist-count">0 músicas</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div id="tracks-container">
+                    <div class="empty-state">
+                        <i class="fas fa-headphones"></i>
+                        <p>Selecione uma playlist para ver as músicas</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+        
+        <footer>
+            <p>AfroVibes &copy; 2023 - Este site usa a API do YouTube para reprodução de conteúdo. Todos os direitos dos vídeos são de seus respectivos proprietários.</p>
+            <p style="margin-top: 10px;">Este é um projeto demonstrativo para fins educacionais. Adicione os links das suas músicas favoritas!</p>
+        </footer>
+    </div>
+
+    <script>
+        // PLAYLISTS ATUALIZADAS COM OS LINKS QUE VOCÊ ENVIOU
+        const playlists = {
+            'rap-nacional': {
+                name: 'Rap Nacional (Brasil & Portugal)',
+                tracks: [
+                    // Adicione seus links aqui no formato:
+                    // { id: 'ID_DO_VIDEO', title: 'TÍTULO', artist: 'ARTISTA', duration: 'DURAÇÃO' },
+                ]
+            },
+            'hiphop-internacional': {
+                name: 'Hip Hop Internacional',
+                tracks: [
+                    // Links que você enviou:
+                    { id: '9ccLAkCUutM', title: 'Rap God', artist: 'Eminem', duration: '6:04' },
+                    { id: 'AUnXiA2Yt7Q', title: 'SICKO MODE', artist: 'Travis Scott ft. Drake', duration: '5:13' },
+                    { id: '0IbFt7SYhlo', title: 'God\'s Plan', artist: 'Drake', duration: '3:19' },
+                    { id: 'uQPGpWvPhr0', title: 'HUMBLE.', artist: 'Kendrick Lamar', duration: '2:57' },
+                    { id: 'qEptrWNOX5A', title: 'Stronger', artist: 'Kanye West', duration: '5:12' }
+                ]
+            },
+            'rap-consciencia': {
+                name: 'Rap Consciência',
+                tracks: []
+            },
+            'morna-cabo-verde': {
+                name: 'Morna Tradicional de Cabo Verde',
+                tracks: []
+            },
+            'funana-cabo-verde': {
+                name: 'Funaná Energético',
+                tracks: []
+            },
+            'coladeira-cabo-verde': {
+                name: 'Coladeira de Cabo Verde',
+                tracks: []
+            },
+            'afrobeat': {
+                name: 'Afrobeat Internacional',
+                tracks: [
+                    // Link anterior:
+                    { id: 'u8Pu_K3Aukg', title: 'Música Afrobeat', artist: 'Artista', duration: '3:45' }
+                ]
+            },
+            'kizomba': {
+                name: 'Kizomba & Semba',
+                tracks: []
+            },
+            'afro-house': {
+                name: 'Afro House',
+                tracks: []
+            },
+            'rap-afro-mix': {
+                name: 'Rap Afro Mix',
+                tracks: []
+            },
+            'lusofonia': {
+                name: 'Lusofonia Musical',
+                tracks: []
+            }
+        };
+
+        // Variáveis globais
+        let player;
+        let currentVideoIndex = -1;
+        let currentPlaylist = [];
+        let currentPlaylistId = '';
+        let isPlaying = false;
+        let isFullscreen = false;
+
+        // Função para carregar a API do YouTube
+        function loadYouTubeAPI() {
+            const tag = document.createElement('script');
+            tag.src = "https://www.youtube.com/iframe_api";
+            const firstScriptTag = document.getElementsByTagName('script')[0];
+            firstScriptTag.parentNode.insertBefore(tag, firstScriptTag);
+        }
+
+        // Função chamada quando a API do YouTube está pronta
+        window.onYouTubeIframeAPIReady = function() {
+            player = new YT.Player('player-frame', {
+                height: '100%',
+                width: '100%',
+                playerVars: {
+                    'autoplay': 0,
+                    'controls': 0,
+                    'rel': 0,
+                    'showinfo': 0,
+                    'modestbranding': 1,
+                    'color': 'white'
+                },
+                events: {
+                    'onReady': onPlayerReady,
+                    'onStateChange': onPlayerStateChange
+                }
+            });
+        };
+
+        // Quando o player estiver pronto
+        function onPlayerReady(event) {
+            console.log('Player do YouTube está pronto');
+            updatePlayOverlay();
+        }
+
+        // Monitorar o estado do player
+        function onPlayerStateChange(event) {
+            if (event.data === YT.PlayerState.PLAYING) {
+                isPlaying = true;
+                document.getElementById('play-pause-btn').innerHTML = '<i class="fas fa-pause"></i> Pausar';
+                updatePlayOverlay();
+            } else if (event.data === YT.PlayerState.PAUSED || event.data === YT.PlayerState.ENDED) {
+                isPlaying = false;
+                document.getElementById('play-pause-btn').innerHTML = '<i class="fas fa-play"></i> Reproduzir';
+                updatePlayOverlay();
+                
+                // Se a música acabou, tocar a próxima
+                if (event.data === YT.PlayerState.ENDED) {
+                    nextTrack();
+                }
+            }
+        }
+
+        // Atualizar o ícone do overlay de play
+        function updatePlayOverlay() {
+            const playOverlay = document.getElementById('play-overlay');
+            if (isPlaying) {
+                playOverlay.innerHTML = '<i class="fas fa-pause"></i>';
+                playOverlay.style.fontSize = '4rem';
+            } else {
+                playOverlay.innerHTML = '<i class="fas fa-play"></i>';
+                playOverlay.style.fontSize = '4rem';
+            }
+        }
+
+        // Função para carregar uma playlist
+        function loadPlaylist(playlistId) {
+            if (!playlists[playlistId]) return;
+            
+            currentPlaylistId = playlistId;
+            currentPlaylist = playlists[playlistId].tracks;
+            currentVideoIndex = -1;
+            
+            // Atualizar a interface
+            updatePlaylistSelection(playlistId);
+            renderTracksList();
+            
+            // Tocar a primeira música automaticamente se houver músicas
+            if (currentPlaylist.length > 0) {
+                playTrack(0);
+            } else {
+                document.getElementById('player-title').textContent = 'Esta playlist está vazia';
+            }
+        }
+
+        // Atualizar a seleção visual da playlist
+        function updatePlaylistSelection(playlistId) {
+            // Remover classe active de todas as playlists
+            document.querySelectorAll('.playlist-card').forEach(card => {
+                card.classList.remove('active');
+            });
+            
+            // Adicionar classe active à playlist selecionada
+            const selectedCard = document.querySelector(`.playlist-card[data-playlist="${playlistId}"]`);
+            if (selectedCard) {
+                selectedCard.classList.add('active');
+                // Atualizar contador
+                const count = playlists[playlistId].tracks.length;
+                selectedCard.querySelector('.playlist-count').textContent = `${count} músicas`;
+            }
+        }
+
+        // Renderizar a lista de músicas
+        function renderTracksList() {
+            const container = document.getElementById('tracks-container');
+            
+            if (!currentPlaylist || currentPlaylist.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-exclamation-circle"></i>
+                        <p>Esta playlist não contém músicas</p>
+                        <p style="margin-top: 10px; font-size: 0.9rem;">Adicione links do YouTube para preencher esta playlist</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            container.innerHTML = `
+                <h3 style="color: #feb47b; margin-bottom: 15px; font-size: 1.3rem;">
+                    <i class="fas fa-music"></i> ${playlists[currentPlaylistId].name}
+                </h3>
+                <div class="tracks-list">
+                    ${currentPlaylist.map((track, index) => `
+                        <div class="track-item ${index === currentVideoIndex ? 'active' : ''}" data-index="${index}">
+                            <div class="track-number">${index + 1}</div>
+                            <div class="track-info">
+                                <div class="track-title">${track.title}</div>
+                                <div class="track-artist">${track.artist}</div>
+                            </div>
+                            <div class="track-duration">${track.duration}</div>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+            
+            // Adicionar eventos de clique às músicas
+            document.querySelectorAll('.track-item').forEach(item => {
+                item.addEventListener('click', function() {
+                    const index = parseInt(this.getAttribute('data-index'));
+                    playTrack(index);
+                });
+            });
+        }
+
+        // Reproduzir uma música específica
+        function playTrack(index) {
+            if (index < 0 || index >= currentPlaylist.length) return;
+            
+            currentVideoIndex = index;
+            const track = currentPlaylist[index];
+            
+            // Carregar e reproduzir o vídeo
+            if (player && player.loadVideoById) {
+                player.loadVideoById(track.id);
+                isPlaying = true;
+                document.getElementById('play-pause-btn').innerHTML = '<i class="fas fa-pause"></i> Pausar';
+            }
+            
+            // Atualizar a interface
+            document.getElementById('player-title').textContent = `${track.title} - ${track.artist}`;
+            renderTracksList();
+            updatePlayOverlay();
+        }
+
+        // Alternar reprodução/pausa
+        function togglePlayPause() {
+            if (!player || currentPlaylist.length === 0) return;
+            
+            if (isPlaying) {
+                player.pauseVideo();
+                document.getElementById('play-pause-btn').innerHTML = '<i class="fas fa-play"></i> Reproduzir';
+            } else {
+                player.playVideo();
+                document.getElementById('play-pause-btn').innerHTML = '<i class="fas fa-pause"></i> Pausar';
+            }
+            
+            isPlaying = !isPlaying;
+            updatePlayOverlay();
+        }
+
+        // Próxima música
+        function nextTrack() {
+            if (currentPlaylist.length === 0) return;
+            
+            let nextIndex = currentVideoIndex + 1;
+            if (nextIndex >= currentPlaylist.length) {
+                nextIndex = 0; // Voltar para a primeira música
+            }
+            
+            playTrack(nextIndex);
+        }
+
+        // Música anterior
+        function prevTrack() {
+            if (currentPlaylist.length === 0) return;
+            
+            let prevIndex = currentVideoIndex - 1;
+            if (prevIndex < 0) {
+                prevIndex = currentPlaylist.length - 1; // Ir para a última música
+            }
+            
+            playTrack(prevIndex);
+        }
+
+        // Tela cheia
+        function toggleFullscreen() {
+            if (!player) return;
+            
+            if (!isFullscreen) {
+                const playerElement = document.getElementById('player-frame');
+                if (playerElement.requestFullscreen) {
+                    playerElement.requestFullscreen();
+                } else if (playerElement.webkitRequestFullscreen) {
+                    playerElement.webkitRequestFullscreen();
+                } else if (playerElement.mozRequestFullScreen) {
+                    playerElement.mozRequestFullScreen();
+                } else if (playerElement.msRequestFullscreen) {
+                    playerElement.msRequestFullscreen();
+                }
+                isFullscreen = true;
+            } else {
+                if (document.exitFullscreen) {
+                    document.exitFullscreen();
+                } else if (document.webkitExitFullscreen) {
+                    document.webkitExitFullscreen();
+                } else if (document.mozCancelFullScreen) {
+                    document.mozCancelFullScreen();
+                } else if (document.msExitFullscreen) {
+                    document.msExitFullscreen();
+                }
+                isFullscreen = false;
+            }
+        }
+
+        // Buscar músicas (simulação)
+        function searchMusic(query) {
+            if (!query || query.trim() === '') {
+                alert('Por favor, digite algo para buscar');
+                return;
+            }
+            
+            alert(`Em um projeto real, buscaríamos por "${query}" na API do YouTube. Por enquanto, explore as playlists disponíveis!`);
+            
+            // Focar em uma playlist que possa conter o termo buscado
+            const queryLower = query.toLowerCase();
+            let foundPlaylist = null;
+            
+            for (const playlistId in playlists) {
+                const playlist = playlists[playlistId];
+                if (playlist.name.toLowerCase().includes(queryLower)) {
+                    foundPlaylist = playlistId;
+                    break;
+                }
+                
+                // Verificar se alguma música da playlist contém o termo
+                for (const track of playlist.tracks) {
+                    if (track.title.toLowerCase().includes(queryLower) || 
+                        track.artist.toLowerCase().includes(queryLower)) {
+                        foundPlaylist = playlistId;
+                        break;
+                    }
+                }
+                
+                if (foundPlaylist) break;
+            }
+            
+            if (foundPlaylist) {
+                loadPlaylist(foundPlaylist);
+                document.getElementById('search-input').value = '';
+            }
+        }
+
+        // Event Listeners
+        document.addEventListener('DOMContentLoaded', function() {
+            loadYouTubeAPI();
+            
+            // Adicionar eventos às playlists
+            document.querySelectorAll('.playlist-card').forEach(card => {
+                card.addEventListener('click', function() {
+                    const playlistId = this.getAttribute('data-playlist');
+                    loadPlaylist(playlistId);
+                });
+            });
+            
+            // Adicionar eventos ao dropdown
+            document.querySelectorAll('.dropdown-item').forEach(item => {
+                item.addEventListener('click', function() {
+                    const playlistId = this.getAttribute('data-playlist');
+                    loadPlaylist(playlistId);
+                });
+            });
+            
+            // Evento de busca
+            document.getElementById('search-btn').addEventListener('click', function() {
+                const query = document.getElementById('search-input').value;
+                searchMusic(query);
+            });
+            
+            document.getElementById('search-input').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    const query = document.getElementById('search-input').value;
+                    searchMusic(query);
+                }
+            });
+            
+            // Controles do player
+            document.getElementById('play-pause-btn').addEventListener('click', togglePlayPause);
+            document.getElementById('next-btn').addEventListener('click', nextTrack);
+            document.getElementById('prev-btn').addEventListener('click', prevTrack);
+            
+            // Overlay de play
+            document.getElementById('play-overlay').addEventListener('click', togglePlayPause);
+            
+            // Tela cheia
+            document.getElementById('fullscreen-btn').addEventListener('click', toggleFullscreen);
+            
+            // Sair do modo tela cheia com ESC
+            document.addEventListener('fullscreenchange', function() {
+                isFullscreen = !!document.fullscreenElement;
+            });
+            
+            document.addEventListener('webkitfullscreenchange', function() {
+                isFullscreen = !!document.webkitFullscreenElement;
+            });
+            
+            // Carregar a playlist de Hip Hop Internacional por padrão
+            setTimeout(() => {
+                loadPlaylist('hiphop-internacional');
+            }, 1000);
+        });
+    </script>
+</body>
+</html>
